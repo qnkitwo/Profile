@@ -1,0 +1,898 @@
+<<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakartvelo Tbilisi House | Ресторан грузинської кухні</title>
+    
+    <!-- Підключення елегантних шрифтів -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= ЗМІННІ ================= */
+        :root {
+            --primary-red: #A6192E; 
+            --wine-red: #5C0B17;    
+            --white: #FFFFFF;
+            --off-white: #F9F7F6;   
+            --light-gray: #EAEAEA;
+            --text-dark: #2C2626;
+            --text-light: #666666;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* ================= БАЗОВІ НАЛАШТУВАННЯ ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================= НАВІГАЦІЯ ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--wine-red);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links li a {
+            font-size: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-red);
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--primary-red);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* Бургер-меню для мобільних */
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-dark);
+            margin: 5px;
+            transition: var(--transition);
+        }
+
+        /* ================= ГОЛОВНИЙ ЕКРАН (HERO) ================= */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 38, 38, 0.7), rgba(92, 11, 23, 0.7)), 
+                        url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: 16px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #E5D0D3;
+        }
+
+        .hero-title {
+            font-size: 64px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: #EEEEEE;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 30px;
+            transition: var(--transition);
+            border: 2px solid var(--primary-red);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(166, 25, 46, 0.3);
+        }
+
+        /* ================= ПРО НАС ================= */
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 42px;
+            color: var(--wine-red);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-red);
+        }
+
+        .section-title.center {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title.center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .about-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* ================= МЕНЮ (Загальні стилі) ================= */
+        .menu-section {
+            background-color: var(--white);
+        }
+
+        .menu-category-title {
+            font-size: 32px;
+            color: var(--primary-red);
+            text-align: center;
+            margin: 60px 0 30px;
+            font-style: italic;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background-color: var(--off-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(92, 11, 23, 0.1);
+            border-color: rgba(166, 25, 46, 0.2);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 25px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .menu-title {
+            font-size: 20px;
+            color: var(--wine-red);
+            margin-bottom: 10px;
+        }
+
+        .menu-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-style: italic;
+            flex-grow: 1;
+        }
+
+        .menu-price {
+            font-size: 22px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        /* ================= НАПОЇ ================= */
+        .drinks-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .drinks-subcategory {
+            background-color: var(--off-white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .drinks-subcategory:hover {
+            box-shadow: 0 15px 40px rgba(92, 11, 23, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .drinks-subcategory h4 {
+            font-size: 24px;
+            color: var(--wine-red);
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px dotted var(--primary-red);
+            padding-bottom: 10px;
+        }
+
+        .drink-item {
+            display: flex;
+            flex-direction: column;
+            padding: 15px 0;
+            border-bottom: 1px dashed rgba(166, 25, 46, 0.2);
+            transition: var(--transition);
+        }
+
+        .drink-item:last-child {
+            border-bottom: none;
+        }
+
+        .drink-item:hover {
+            background-color: rgba(166, 25, 46, 0.03);
+            border-radius: 8px;
+            padding: 15px 10px;
+        }
+
+        .drink-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .drink-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 16px;
+        }
+
+        .drink-price {
+            font-weight: 700;
+            color: var(--primary-red);
+            font-size: 18px;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        .drink-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* ================= КОНТАКТИ ================= */
+        .contacts {
+            background-color: var(--wine-red);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contacts .section-title {
+            color: var(--white);
+            margin-bottom: 60px;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            padding: 30px 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .contact-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+            color: #E5D0D3;
+        }
+
+        .contact-item p {
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        /* ================= ФУТЕР ================= */
+        footer {
+            background-color: #1A1515;
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary-red);
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #888;
+            font-weight: 300;
+        }
+
+        /* ================= АНІМАЦІЇ ================= */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= АДАПТИВНІСТЬ ================= */
+        @media screen and (max-width: 1024px) {
+            .hero-title { font-size: 50px; }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                height: 100vh;
+                top: 0;
+                background-color: var(--white);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 70%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.nav-active {
+                transform: translateX(0%);
+            }
+
+            .burger {
+                display: block;
+                z-index: 1001;
+            }
+
+            .about { flex-direction: column; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .drinks-container { grid-template-columns: 1fr; }
+
+            .hero-title { font-size: 40px; }
+            .section-title { font-size: 32px; }
+            
+            /* Анімація бургера */
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 5px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -5px); }
+        }
+
+        @media screen and (max-width: 480px) {
+            .contacts-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 32px; }
+            .section-padding { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навігація -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Sakartvelo <span>Tbilisi House</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Головна</a></li>
+                <li><a href="#about">Про нас</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#contacts">Контакти</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Головний екран -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Смак справжньої Грузії</p>
+            <h1 class="hero-title">Гамарджоба генацвалє! <br> Ласкаво просимо</h1>
+            <p class="hero-desc">Відчуйте тепло грузинської гостинності у серці Києва, де кожен рецепт — це спадщина, а кожна страва — зізнання в любові.</p>
+            <a href="#menu" class="btn">Подивитись меню</a>
+        </div>
+    </section>
+
+    <!-- Про нас -->
+    <section class="about section-padding" id="about">
+        <div class="about-text">
+            <h2 class="section-title">Наша Історія</h2>
+            <p><strong>«Sakartvelo Tbilisi House»</strong> — це не просто ресторан, це маленький куточок теплої та сонячної Грузії. Ми створювали це місце з безмежною любов'ю до наших традицій, щоб кожен гість міг відчути себе як вдома.</p>
+            <p>На нашій кухні панує магія стародавніх сімейних рецептів, які дбайливо передавалися з покоління в покоління. Справжня піч-тоне, ароматні спеції, привезені з самого серця Тбілісі, домашнє вино та щира усмішка — ось секрет нашої гостинності.</p>
+            <p>Завітайте до нас на душевну вечерю. Як кажуть у нас в Грузії: «Гість — це посланець від Бога».</p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1605333396914-2323f40f3b0e?q=80&w=1000&auto=format&fit=crop" alt="Атмосфера грузинського ресторану">
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section class="menu-section section-padding" id="menu">
+        <h2 class="section-title center">Наше Меню</h2>
+        
+        <!-- КАТЕГОРІЯ 1: ЇЖА -->
+        <h3 class="menu-category-title">Традиційні Страви</h3>
+        <div class="menu-grid">
+            
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1627042633145-b780d842ba45?q=80&w=800&auto=format&fit=crop" alt="Хачапурі по-аджарськи" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Хачапурі по-аджарськи</h3>
+                    <p class="menu-desc">Гарячий човник із пухкого тіста, щедро наповнений тягучим сиром сулугуні, фермерським маслом та свіжим жовтком.</p>
+                    <div class="menu-price">285 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1563514971206-7b2432a24c23?q=80&w=800&auto=format&fit=crop" alt="Хінкалі" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Хінкалі з телятиною (5 шт)</h3>
+                    <p class="menu-desc">Грузинські мішечки з найтоншого тіста, наповнені соковитим рубленим м'ясом, кінзою та гарячим бульйоном.</p>
+                    <div class="menu-price">245 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop" alt="Шашлик" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Шашлик з ошийка</h3>
+                    <p class="menu-desc">Ніжна свинина, витримана у кахетинському маринаді. Подається з маринованою цибулею та соусом сацебелі.</p>
+                    <div class="menu-price">380 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1594993685361-5d9c79fa4d03?q=80&w=800&auto=format&fit=crop" alt="Пхалі" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Пхалі асорті</h3>
+                    <p class="menu-desc">Холодна закуска зі шпинату, буряка та стручкової квасолі, перетертих з волоським горіхом, часником та грузинськими спеціями.</p>
+                    <div class="menu-price">190 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=800&auto=format&fit=crop" alt="Харчо" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Суп Харчо</h3>
+                    <p class="menu-desc">Густий, пряний суп з ніжною телятиною, рисом, соусом ткемалі, свіжою зеленню та легкою гостринкою.</p>
+                    <div class="menu-price">185 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop" alt="Оджахурі" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Оджахурі зі свининою</h3>
+                    <p class="menu-desc">Традиційна сімейна страва: шматочки смаженого м'яса з золотистою картоплею, подається на розпеченій кеці.</p>
+                    <div class="menu-price">295 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1606851094655-b25cb89d91fb?q=80&w=800&auto=format&fit=crop" alt="Чкмерулі" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Чкмерулі</h3>
+                    <p class="menu-desc">Запечене курча з хрусткою скоринкою, занурене в розкішний киплячий вершково-часниковий соус.</p>
+                    <div class="menu-price">340 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=800&auto=format&fit=crop" alt="Лобіо" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Лобіо в горщику</h3>
+                    <p class="menu-desc">Навариста червона квасоля, томлена в глиняному горщику з кавказькими травами, кінзою та гранатом.</p>
+                    <div class="menu-price">165 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?q=80&w=800&auto=format&fit=crop" alt="Чашушулі" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Чашушулі з телятини</h3>
+                    <p class="menu-desc">Шматочки танучої в роті телятини, тушковані у власному соку зі свіжими томатами, цибулею та спеціями.</p>
+                    <div class="menu-price">315 ₴</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- КАТЕГОРІЯ 2: НАПОЇ -->
+        <h3 class="menu-category-title">Напої</h3>
+        <div class="drinks-container">
+            
+            <!-- Підкатегорія 1 -->
+            <div class="drinks-subcategory">
+                <h4>Алкогольні напої</h4>
+                <ul>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Домашнє вино Сапераві (150 мл)</span>
+                            <span class="drink-price">120 ₴</span>
+                        </div>
+                        <span class="drink-desc">Насичене, терпке червоне сухе вино з Кахетії.</span>
+                    </li>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Вино Цинандалі (150 мл)</span>
+                            <span class="drink-price">130 ₴</span>
+                        </div>
+                        <span class="drink-desc">Світло-солом'яне біле сухе вино з тонами цитрусових.</span>
+                    </li>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Чача традиційна (50 мл)</span>
+                            <span class="drink-price">90 ₴</span>
+                        </div>
+                        <span class="drink-desc">Класичний міцний грузинський виноградний напій.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Підкатегорія 2 -->
+            <div class="drinks-subcategory">
+                <h4>Коктейлі</h4>
+                <ul>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Тбіліський Сауер</span>
+                            <span class="drink-price">210 ₴</span>
+                        </div>
+                        <span class="drink-desc">Авторський коктейль на основі чачі з лимоном та білком.</span>
+                    </li>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Гранатовий Шприц</span>
+                            <span class="drink-price">230 ₴</span>
+                        </div>
+                        <span class="drink-desc">Освіжаючий мікс ігристого вина та свіжого гранатового соку.</span>
+                    </li>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Батумі Глінтвейн</span>
+                            <span class="drink-price">180 ₴</span>
+                        </div>
+                        <span class="drink-desc">Гаряче червоне вино зі спеціями, медом та шматочками фруктів.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Підкатегорія 3 -->
+            <div class="drinks-subcategory">
+                <h4>Безалкогольні напої</h4>
+                <ul>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Домашній лимонад "Тархун"</span>
+                            <span class="drink-price">110 ₴</span>
+                        </div>
+                        <span class="drink-desc">Освіжаючий напій власного приготування зі свіжого естрагону.</span>
+                    </li>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Грузинський чай з чебрецем (400 мл)</span>
+                            <span class="drink-price">140 ₴</span>
+                        </div>
+                        <span class="drink-desc">Ароматний чорний чай, заварений з гірським чебрецем.</span>
+                    </li>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Кава по-східному</span>
+                            <span class="drink-price">75 ₴</span>
+                        </div>
+                        <span class="drink-desc">Заварюється в джезві на піску за стародавнім рецептом.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Підкатегорія 4 -->
+            <div class="drinks-subcategory">
+                <h4>Газовані напої</h4>
+                <ul>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Боржомі (0.5 л)</span>
+                            <span class="drink-price">85 ₴</span>
+                        </div>
+                        <span class="drink-desc">Легендарна грузинська мінеральна вода.</span>
+                    </li>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Натахтарі "Сапераві" (0.5 л)</span>
+                            <span class="drink-price">95 ₴</span>
+                        </div>
+                        <span class="drink-desc">Традиційний грузинський солодкий лимонад зі смаком винограду.</span>
+                    </li>
+                    <li class="drink-item">
+                        <div class="drink-header">
+                            <span class="drink-name">Натахтарі "Дюшес" (0.5 л)</span>
+                            <span class="drink-price">95 ₴</span>
+                        </div>
+                        <span class="drink-desc">Солодкий газований напій зі смаком стиглої груші.</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- КАТЕГОРІЯ 3: ДЕСЕРТИ -->
+        <h3 class="menu-category-title">Десерти</h3>
+        <div class="menu-grid">
+            
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1624371414325-e2f6d5101037?q=80&w=800&auto=format&fit=crop" alt="Пеламуші" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Пеламуші</h3>
+                    <p class="menu-desc">Густий традиційний десерт із концентрованого виноградного соку та кукурудзяного борошна, прикрашений горіхами.</p>
+                    <div class="menu-price">140 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1599321955726-e048426394dc?q=80&w=800&auto=format&fit=crop" alt="Пахлава" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Пахлава з волоським горіхом</h3>
+                    <p class="menu-desc">Багатошаровий десерт з найтоншого тіста, просочений ароматним медовим сиропом та щедро наповнений горіхами.</p>
+                    <div class="menu-price">165 ₴</div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1574783756547-258b3c720eeb?q=80&w=800&auto=format&fit=crop" alt="Мацоні" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Мацоні з медом та горіхами</h3>
+                    <p class="menu-desc">Ніжний та корисний грузинський кисломолочний продукт, який подається з натуральним квітковим медом.</p>
+                    <div class="menu-price">125 ₴</div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Контакти -->
+    <section class="contacts section-padding" id="contacts">
+        <h2 class="section-title center">Чекаємо на вас</h2>
+        <div class="contacts-grid">
+            
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <h4>Адреса</h4>
+                <p>вул. Антоновича, 27<br>Київ, Україна</p>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <h4>Телефон</h4>
+                <p><a href="tel:+380674582190">+380 67 458 21 90</a></p>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <h4>Email</h4>
+                <p><a href="mailto:sakartvelo.restaurant@gmail.com">sakartvelo.restaurant@gmail.com</a></p>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">🕒</div>
+                <h4>Години роботи</h4>
+                <p>Пн–Пт: 11:00 – 22:00<br>Сб–Нд: 10:00 – 23:00</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-logo">Sakartvelo Tbilisi House</div>
+        <p class="copyright">З любов'ю до Грузії. © 2026 Всі права захищені.</p>
+    </footer>
+
+    <!-- Скрипт для роботи мобільного меню -->
+    <script>
+        const navSlide = () => {
+            const burger = document.querySelector('.burger');
+            const nav = document.querySelector('.nav-links');
+            const navLinks = document.querySelectorAll('.nav-links li');
+
+            burger.addEventListener('click', () => {
+                nav.classList.toggle('nav-active');
+                burger.classList.toggle('toggle');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('nav-active');
+                    burger.classList.remove('toggle');
+                });
+            });
+        }
+
+        navSlide();
+    </script>
+</body>
+</html>
